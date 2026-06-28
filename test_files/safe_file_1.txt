@@ -1,0 +1,3 @@
+Hello! This is a completely safe text file.
+It represents normal user documents on a computer (like reports, photos, or code)
+that should be scanned, verified, and correctly reported as CLEAN by the scanner.

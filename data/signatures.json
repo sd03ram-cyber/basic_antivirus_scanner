@@ -1,0 +1,19 @@
+{
+  "signatures": [
+    {
+      "hash": "94511ef5636034f71a4f00de7f8c474d2843460df646d6118b6e680a37340b03",
+      "label": "Test-Trojan-Sample",
+      "added_on": "2026-06-20"
+    },
+    {
+      "hash": "3a01bc496623233aadc77ceab3be0f40041fa35b7dd4b05561cb4b7f2630fbef",
+      "label": "Test-Trojan-Sample",
+      "added_on": "2026-06-20"
+    },
+    {
+      "hash": "d703d73aac6435ca85ab2be879ca8a73dd1e67199db54403d943d175216bdcca",
+      "label": "Test-Demo-Malware-1",
+      "added_on": "2026-06-20"
+    }
+  ]
+}

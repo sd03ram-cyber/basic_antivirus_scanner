@@ -1,0 +1,4 @@
+This is another clean test file.
+An antivirus scanner should process it, calculate its SHA-256 fingerprint,
+cross-reference it with the database of known threats, find no matches,
+and log it as clean.

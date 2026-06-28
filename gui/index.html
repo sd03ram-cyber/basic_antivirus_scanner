@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Antivirus Scanner Dashboard</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">🛡️</div>
+                <div class="brand-text">
+                    <h1>Antigravity AV</h1>
+                    <span>Signature Scanner</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-dashboard" onclick="switchTab('dashboard')">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" id="nav-scan" onclick="switchTab('scan')">
+                    <span class="nav-icon">🔍</span> Virus Scanner
+                </a>
+                <a href="#" class="nav-item" id="nav-signatures" onclick="switchTab('signatures')">
+                    <span class="nav-icon">📝</span> Signatures Database
+                </a>
+                <a href="#" class="nav-item" id="nav-quarantine" onclick="switchTab('quarantine')">
+                    <span class="nav-icon">☣️</span> Quarantine Folder
+                </a>
+                <a href="#" class="nav-item" id="nav-logs" onclick="switchTab('logs')">
+                    <span class="nav-icon">📁</span> Audit Logs
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Status: <span id="server-status" class="status-online">Online</span></p>
+                <small>Educational Tool Only</small>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- SECTION 1: DASHBOARD OVERVIEW -->
+            <section id="tab-dashboard" class="tab-content active">
+                <header class="content-header">
+                    <h2>System Health Overview</h2>
+                    <p class="subtitle">Real-time status updates of signature-based protection.</p>
+                </header>
+
+                <!-- Dynamic Stat Cards -->
+                <div class="stat-grid">
+                    <div class="stat-card scanned">
+                        <div class="stat-info">
+                            <h3>Total Scanned</h3>
+                            <span class="stat-val" id="stat-scanned-files">0</span>
+                        </div>
+                        <div class="stat-icon-bg">📁</div>
+                    </div>
+                    <div class="stat-card clean">
+                        <div class="stat-info">
+                            <h3>Clean Files</h3>
+                            <span class="stat-val" id="stat-clean-files">0</span>
+                        </div>
+                        <div class="stat-icon-bg">✅</div>
+                    </div>
+                    <div class="stat-card flagged">
+                        <div class="stat-info">
+                            <h3>Threats Detected</h3>
+                            <span class="stat-val" id="stat-flagged-threats">0</span>
+                        </div>
+                        <div class="stat-icon-bg">⚠️</div>
+                    </div>
+                    <div class="stat-card quarantined">
+                        <div class="stat-info">
+                            <h3>Quarantined</h3>
+                            <span class="stat-val" id="stat-quarantined-files">0</span>
+                        </div>
+                        <div class="stat-icon-bg">☣️</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-details-grid">
+                    <!-- Scanner Quick Start -->
+                    <div class="glass-card">
+                        <h3>Protection Status</h3>
+                        <div class="protection-indicator-container">
+                            <div class="shield-glowing safe" id="status-shield">🛡️</div>
+                            <div class="protection-text">
+                                <h4 id="status-headline">System Secured</h4>
+                                <p id="status-subheadline">No active threats detected in your file directories.</p>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" id="btn-quick-scan" onclick="switchTab('scan')">Go to Scanner</button>
+                        </div>
+                    </div>
+
+                    <!-- Signature stats -->
+                    <div class="glass-card">
+                        <h3>Database Summary</h3>
+                        <div class="db-summary-list">
+                            <div class="db-summary-item">
+                                <span>Hashing Algorithm</span>
+                                <strong class="badge badge-info">SHA-256</strong>
+                            </div>
+                            <div class="db-summary-item">
+                                <span>Known Threat Signatures</span>
+                                <strong id="stat-signatures-count">0</strong>
+                            </div>
+                            <div class="db-summary-item">
+                                <span>Last Sync Date</span>
+                                <strong id="stat-last-sync">Today</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: VIRUS SCANNER -->
+            <section id="tab-scan" class="tab-content">
+                <header class="content-header">
+                    <h2>Live Signature Scanner</h2>
+                    <p class="subtitle">Scan local directories and isolate threats matching the signatures database.</p>
+                </header>
+
+                <div class="scan-controls glass-card">
+                    <div class="input-group">
+                        <label for="scan-folder-input">Target Scan Directory Path</label>
+                        <input type="text" id="scan-folder-input" placeholder="e.g. test_files" value="">
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="auto-quarantine-checkbox">
+                        <label for="auto-quarantine-checkbox">Automatically quarantine flagged files on scan completion</label>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary btn-large" id="btn-start-scan" onclick="startScan()">Start Scan</button>
+                        <button class="btn btn-danger btn-large" id="btn-stop-scan" onclick="stopScan()" disabled>Cancel Scan</button>
+                    </div>
+                </div>
+
+                <!-- Active Progress Indicator -->
+                <div class="scan-progress-card glass-card hidden" id="scan-progress-container">
+                    <div class="scan-progress-header">
+                        <div class="spinner"></div>
+                        <div class="progress-details">
+                            <h4 id="scan-status-text">Scanning directories...</h4>
+                            <p id="scan-current-file-text">Initializing...</p>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="scan-progress-bar" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span>Processed: <strong id="progress-scanned-count">0</strong></span>
+                        <span>Threats: <strong class="text-danger" id="progress-flagged-count">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Threat Banner Alerts -->
+                <div class="alert-banner alert-danger hidden" id="threat-alert-banner">
+                    <span class="alert-icon">⚠️</span>
+                    <div class="alert-content">
+                        <h4>Security Threats Identified!</h4>
+                        <p><span id="threat-alert-count">0</span> malicious files were flagged. Isolate them from execution immediately.</p>
+                    </div>
+                    <button class="btn btn-danger" id="btn-quarantine-now" onclick="quarantineThreats()">Isolate threats</button>
+                </div>
+
+                <!-- Live Results Table -->
+                <div class="results-container glass-card">
+                    <h3>Scanned File Logs</h3>
+                    <div class="table-responsive">
+                        <table class="data-table" id="scan-results-table">
+                            <thead>
+                                <tr>
+                                    <th>File Path</th>
+                                    <th>File Size</th>
+                                    <th>SHA-256 Hash fingerprint</th>
+                                    <th>Detection Status</th>
+                                    <th>Threat Family</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scan-results-body">
+                                <tr>
+                                    <td colspan="5" class="table-empty">No scan results to show. Configure path and click Start Scan.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: SIGNATURES DATABASE -->
+            <section id="tab-signatures" class="tab-content">
+                <header class="content-header">
+                    <h2>Malware Signatures Database</h2>
+                    <p class="subtitle">Add or browse cryptographic fingerprints used to identify malicious files.</p>
+                </header>
+
+                <div class="signature-layout">
+                    <!-- Add Signature Panel -->
+                    <div class="glass-card add-sig-panel">
+                        <h3>Register Threat Signature</h3>
+                        <form id="form-add-signature" onsubmit="submitSignature(event)">
+                            <div class="input-group">
+                                <label for="sig-hash-input">SHA-256 Fingerprint (64-hex chars)</label>
+                                <input type="text" id="sig-hash-input" required placeholder="e.g. 3a01bc496623233aadc77ceab3be0f40041fa35b7dd4b05561cb4b7f2630fbef">
+                            </div>
+                            <div class="input-group">
+                                <label for="sig-label-input">Threat Family Label</label>
+                                <input type="text" id="sig-label-input" required placeholder="e.g. Test-Trojan-Demo">
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="btn-add-sig">Save Signature</button>
+                        </form>
+                    </div>
+
+                    <!-- Signatures List Table -->
+                    <div class="glass-card sig-list-panel">
+                        <h3>Registered Threat Definitions</h3>
+                        <div class="table-responsive">
+                            <table class="data-table" id="signatures-table">
+                                <thead>
+                                    <tr>
+                                        <th>SHA-256 Hash</th>
+                                        <th>Threat Label</th>
+                                        <th>Registered Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="signatures-list-body">
+                                    <tr>
+                                        <td colspan="4" class="table-empty">Loading signatures database...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: QUARANTINE FOLDER -->
+            <section id="tab-quarantine" class="tab-content">
+                <header class="content-header">
+                    <h2>Quarantine Vault</h2>
+                    <p class="subtitle">Isolated threat files are renamed with a safe extension and stored here, disabled from running.</p>
+                </header>
+
+                <div class="results-container glass-card">
+                    <h3>Isolated Vault Logs</h3>
+                    <div class="table-responsive">
+                        <table class="data-table" id="quarantine-table">
+                            <thead>
+                                <tr>
+                                    <th>Quarantined Filename</th>
+                                    <th>Original Target Path</th>
+                                    <th>Threat Family</th>
+                                    <th>Isolated Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="quarantine-list-body">
+                                <tr>
+                                    <td colspan="5" class="table-empty">Loading quarantine manifest...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: AUDIT LOGS -->
+            <section id="tab-logs" class="tab-content">
+                <header class="content-header">
+                    <h2>Audit Logs History</h2>
+                    <p class="subtitle">View system diagnostic logs and antivirus activity reports.</p>
+                </header>
+
+                <div class="terminal-card">
+                    <div class="terminal-header">
+                        <div class="dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="terminal-title">scan_log.txt</div>
+                        <button class="btn btn-secondary btn-small" id="btn-refresh-logs" onclick="fetchLogs()">Refresh Logs</button>
+                    </div>
+                    <div class="terminal-body">
+                        <pre id="terminal-output">Loading scan logs...</pre>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    
+    <!-- Script Integration -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Basic Antivirus Scanner (Signature Scanner)
+# =======================================================
+# This project uses ONLY Python's built-in standard library modules:
+# - hashlib   (for cryptographic SHA-256 file hashing)
+# - os        (for file system navigation and traversal via os.walk)
+# - shutil    (for moving files to/from quarantine)
+# - json      (for storing signature records and quarantine manifests)
+# - datetime  (for file renaming and log entries timestamps)
+# - argparse  (for parsing CLI arguments)
+# - unittest  (for running verification test suites)
+#
+# No external pip dependencies are required to run this educational scanner.
+# Simply run with:
+#   python main.py
